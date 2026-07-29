@@ -7,6 +7,11 @@ pnpm-lock.yaml
 # Build output
 dist/
 build/
+*.tsbuildinfo
+
+# Generated Vite config output
+frontend/vite.config.js
+frontend/vite.config.d.ts
 
 # Environment variables
 .env

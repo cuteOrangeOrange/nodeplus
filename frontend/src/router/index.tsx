@@ -1,7 +1,7 @@
-import React, { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import { Spin } from "antd";
 import { AuthGuard } from "@/components/AuthGuard";
+import { LazyLoad } from "@/components/LazyLoad";
 
 const MainLayout = lazy(() => import("@/pages/layout/MainLayout"));
 const LoginPage = lazy(() => import("@/pages/login/LoginPage"));
@@ -11,26 +11,6 @@ const OrderPage = lazy(() => import("@/pages/order/OrderPage"));
 const UserPage = lazy(() => import("@/pages/user/UserPage"));
 const RolePage = lazy(() => import("@/pages/role/RolePage"));
 const PermissionPage = lazy(() => import("@/pages/permission/PermissionPage"));
-
-const LazyLoad: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <Suspense
-    fallback={
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100%",
-          padding: 100,
-        }}
-      >
-        <Spin size="large" />
-      </div>
-    }
-  >
-    {children}
-  </Suspense>
-);
 
 export const router = createBrowserRouter([
   {
